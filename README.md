@@ -114,10 +114,11 @@ is a silent failure you discover only when the login is rejected. When the
 scores cannot separate the top two candidates, the plugin refuses and says so
 rather than guessing.
 
-Signals it uses: proximity to words like *code*, *verification*, *passcode*;
-Google's `G-123456` and Apple's `#123456` autofill conventions; a strong
-preference for six digits; and penalties for numbers that sit inside a phone
-number, a time, a currency amount, or next to words like *account ending in*.
+Signals it uses: proximity to words like *code*, *verification*, *passcode*
+(English and French); Google's `G-123456` and Apple's `#123456` autofill
+conventions; a strong preference for six digits, also when written `123 456`
+or `123-456`; and penalties for numbers that sit inside a phone number,
+a time, a currency amount, or next to words like *account ending in*.
 On the OCR path only, digit-shaped tokens are repaired for common confusions
 (`O`→`0`, `l`→`1`, `S`→`5`).
 
