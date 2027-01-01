@@ -90,5 +90,50 @@
     "name": "brokerage with shortcode and scam warning",
     "text": "87047: Schwab\nWatch out for scams. DON'T share this security code with anyone, EVEN IF THEY CLAIM to be from Schwab. Your code for online login is 617409. (OTP auto copied to clipboard)",
     "expect": "617409"
+  },
+  {
+    "name": "six digits in two groups",
+    "text": "Your verification code is 418 203",
+    "expect": "418203"
+  },
+  {
+    "name": "six digits with a dash",
+    "text": "Your Acme code is 418-203. It expires soon.",
+    "expect": "418203"
+  },
+  {
+    "name": "grouped code at the start",
+    "text": "418 203 is your login code",
+    "expect": "418203"
+  },
+  {
+    "name": "phone number is not a grouped code",
+    "text": "For security questions call 418-203-9921",
+    "expect": null
+  },
+  {
+    "name": "card number is not a grouped code",
+    "text": "Login from card 418 203 992 817",
+    "expect": null
+  },
+  {
+    "name": "french sentence",
+    "text": "Votre code de vérification est 418203. Valable 10 minutes.",
+    "expect": "418203"
+  },
+  {
+    "name": "french login code next to an invoice number",
+    "text": "Connexion : 418203. Votre facture 992817 est disponible.",
+    "expect": "418203"
+  },
+  {
+    "name": "french order number",
+    "text": "Votre commande 418203 est en route",
+    "expect": null
+  },
+  {
+    "name": "ref is a word, not the start of one",
+    "text": "Enter 418203. Refresh the page if needed.",
+    "expect": "418203"
   }
 ]

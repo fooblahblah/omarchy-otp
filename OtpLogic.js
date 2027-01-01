@@ -14,13 +14,16 @@
 var KEYWORD_SOURCE =
   "(one[- ]?time|verification|verify|security|access|login|log[- ]?in|" +
   "auth(?:entication)?|confirm(?:ation)?|passcode|pass ?code|otp|pin|" +
-  "code|token|2fa|mfa)"
+  "code|token|2fa|mfa|" +
+  // French. No \b here: JavaScript does not count "é" as a letter.
+  "v[ée]rification|connexion|s[ée]curit[ée]|usage unique)"
 
 // Words that mark a nearby number as something other than a passcode.
 var DECOY_SOURCE =
-  "(ending in|account|acct|order|invoice|ref(?:erence)?|tracking|amount|" +
+  "(ending in|account|acct|order|invoice|ref(?:erence)?(?![a-z])|tracking|amount|" +
   "balance|total|zip|postal|expires?|valid for|minutes?|mins?|hours?|" +
-  "seconds?|call|dial|phone|ext(?:ension)?|street|suite|apt)"
+  "seconds?|call|dial|phone|ext(?:ension)?|street|suite|apt|" +
+  "compte|commande|facture|montant|valable|t[ée]l[ée]phone|appelez)"
 
 // Length preferences: six digits is overwhelmingly the common shape.
 var LENGTH_BONUS = { 4: 1.5, 5: 0.5, 6: 3, 7: 0.5, 8: 1 }
@@ -194,6 +197,11 @@ function candidates(text, ocr) {
 
   eachMatch(normalized, "(^|[^0-9A-Za-z])([0-9]{4,8})(?![0-9A-Za-z])", 2, budget,
     function (code, start, end) { add(code, start, end, 0, false) })
+
+  // "123 456" and "123-456": six digits written in two groups. A third group on
+  // either side makes it a phone, card or reference number instead.
+  eachMatch(normalized, "(^|[^0-9A-Za-z \\-]|[^0-9][ \\-])([0-9]{3}[ \\-][0-9]{3})(?![0-9A-Za-z]|[ \\-][0-9])", 2, budget,
+    function (code, start, end) { add(code.replace(/[ \-]/, ""), start, end, 0, false) })
 
   eachMatch(normalized, "(^|[^0-9A-Za-z])([A-Z0-9]{6,8})(?![0-9A-Za-z])", 2, budget,
     function (token, start, end) {
